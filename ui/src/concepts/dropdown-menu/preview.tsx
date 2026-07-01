@@ -23,15 +23,15 @@ export default function DropdownMenuPreview() {
   const [last, setLast] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-col gap-l">
-      <div className="flex flex-col gap-s">
-        <span className="text-s text-ui-secondary">Align</span>
-        <div className="flex flex-wrap gap-xs">
+    <div className="flex flex-col gap-ui-l">
+      <div className="flex flex-col gap-ui-s">
+        <span className="text-ui-s text-ui-secondary">Align</span>
+        <div className="flex flex-wrap gap-ui-xs">
           {ALIGNS.map((a) => (
             <button
               key={a}
               onClick={() => setAlign(a)}
-              className={`rounded-s border px-s py-xs text-s capitalize ${
+              className={`rounded-ui-s border px-ui-s py-ui-xs text-ui-s capitalize ${
                 a === align
                   ? "border-ui-accent bg-ui-accent-soft text-ui-primary"
                   : "border-ui-border text-ui-secondary hover:border-ui-border-strong hover:text-ui-primary"
@@ -43,14 +43,14 @@ export default function DropdownMenuPreview() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-s">
-        <span className="text-s text-ui-secondary">Label</span>
-        <div className="flex flex-wrap gap-xs">
+      <div className="flex flex-col gap-ui-s">
+        <span className="text-ui-s text-ui-secondary">Label</span>
+        <div className="flex flex-wrap gap-ui-xs">
           {[true, false].map((v) => (
             <button
               key={String(v)}
               onClick={() => setShowLabel(v)}
-              className={`rounded-s border px-s py-xs text-s ${
+              className={`rounded-ui-s border px-ui-s py-ui-xs text-ui-s ${
                 v === showLabel
                   ? "border-ui-accent bg-ui-accent-soft text-ui-primary"
                   : "border-ui-border text-ui-secondary hover:border-ui-border-strong hover:text-ui-primary"
@@ -95,7 +95,7 @@ export default function DropdownMenuPreview() {
         </DropdownMenu>
       </div>
 
-      <p className="text-s text-ui-secondary">
+      <p className="text-ui-s text-ui-secondary">
         {last ? (
           <>
             Chose <span className="text-ui-primary">{last}</span>

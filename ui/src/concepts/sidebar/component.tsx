@@ -60,18 +60,18 @@ export function Sidebar({
   return (
     <SidebarContext.Provider value={{ collapsed }}>
       <aside
-        className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-ui-border bg-ui-surface-sunken transition-[width] duration-base ${
+        className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-ui-border bg-ui-surface-sunken transition-[width] duration-ui-base ${
           collapsed ? "w-16" : "w-64"
         } ${className}`}
       >
         {(title != null || onCollapsedChange != null) && (
           <div
-            className={`flex shrink-0 items-center px-m pt-m ${
+            className={`flex shrink-0 items-center px-ui-m pt-ui-m ${
               collapsed ? "justify-center" : "justify-between"
             }`}
           >
             {!collapsed && title != null && (
-              <h1 className="whitespace-nowrap text-l">{title}</h1>
+              <h1 className="whitespace-nowrap text-ui-l">{title}</h1>
             )}
             {onCollapsedChange != null && (
               <button
@@ -79,24 +79,23 @@ export function Sidebar({
                 aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                 aria-expanded={!collapsed}
                 onClick={() => onCollapsedChange(!collapsed)}
-                className="flex size-8 items-center justify-center rounded-n text-ui-secondary transition-colors duration-fast hover:bg-ui-surface-hover hover:text-ui-primary"
+                className="flex size-8 items-center justify-center rounded-ui-n text-ui-secondary transition-colors duration-ui-fast hover:bg-ui-surface-hover hover:text-ui-primary"
               >
                 <ChevronsLeft collapsed={collapsed} />
               </button>
             )}
           </div>
         )}
-        {/* Scrolls when the nav is taller than the rail; header/footer stay put.
-            Collapsed uses tighter x-padding so the square items center in the rail. */}
+        {/* Scrolls when the nav is taller than the viewport; header/footer stay put. */}
         <nav
-          className={`flex min-h-0 flex-1 flex-col gap-xs overflow-y-auto py-m ${
-            collapsed ? "px-s" : "px-m"
+          className={`flex min-h-0 flex-1 flex-col gap-ui-xs overflow-y-auto py-ui-m ${
+            collapsed ? "px-ui-s" : "px-ui-m"
           }`}
         >
           {children}
         </nav>
         {footer != null && (
-          <div className="shrink-0 border-t border-ui-border p-m">{footer}</div>
+          <div className="shrink-0 border-t border-ui-border p-ui-m">{footer}</div>
         )}
       </aside>
     </SidebarContext.Provider>
@@ -112,15 +111,15 @@ interface SidebarSectionProps {
 export function SidebarSection({ title, children }: SidebarSectionProps) {
   const { collapsed } = useContext(SidebarContext);
   return (
-    <div className="mt-m flex flex-col gap-xs first:mt-0">
+    <div className="mt-ui-m flex flex-col gap-ui-xs first:mt-0">
       {title != null && (
-        // Same box height in both states (matches the text-s label line) so
+        // Same box height in both states (matches the text-ui-s label line) so
         // collapsing the label doesn't pull the items below it upward.
-        <div className="flex h-5 items-center px-n">
+        <div className="flex h-5 items-center px-ui-n">
           {collapsed ? (
             <div className="mx-auto h-px w-6 bg-ui-border" />
           ) : (
-            <p className="truncate text-s font-medium uppercase tracking-wide text-ui-secondary">
+            <p className="truncate text-ui-s font-ui-medium uppercase tracking-ui-wide text-ui-secondary">
               {title}
             </p>
           )}
@@ -149,8 +148,8 @@ export function SidebarItem({ icon, children, active, onClick }: SidebarItemProp
       // Fixed h-11 in BOTH states so items never change height/position when
       // collapsing. Collapsed is a w-11 square (mx-auto centered), so the active
       // background is square instead of a tall pill.
-      className={`relative flex h-11 items-center overflow-hidden rounded-n text-left text-m ${
-        collapsed ? "mx-auto w-11 justify-center px-s" : "w-full px-n"
+      className={`relative flex h-11 items-center overflow-hidden rounded-ui-n text-left text-ui-m ${
+        collapsed ? "mx-auto w-11 justify-center px-ui-s" : "w-full px-ui-n"
       } ${
         active
           ? "bg-ui-accent-soft text-ui-accent"
@@ -168,7 +167,7 @@ export function SidebarItem({ icon, children, active, onClick }: SidebarItemProp
           width can never reflow or wrap it. It just fades and is clipped by the
           item's overflow-hidden. Left offset lines up after the icon. */}
       <span
-        className={`pointer-events-none absolute left-11 whitespace-nowrap transition-opacity duration-base ${
+        className={`pointer-events-none absolute left-11 whitespace-nowrap transition-opacity duration-ui-base ${
           collapsed ? "opacity-0" : "opacity-100"
         }`}
       >
@@ -191,7 +190,7 @@ function ChevronsLeft({ collapsed }: { collapsed: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`transition-transform duration-base ${collapsed ? "rotate-180" : ""}`}
+      className={`transition-transform duration-ui-base ${collapsed ? "rotate-180" : ""}`}
     >
       <path d="m11 17-5-5 5-5" />
       <path d="m18 17-5-5 5-5" />

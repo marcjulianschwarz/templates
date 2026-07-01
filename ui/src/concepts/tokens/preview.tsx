@@ -65,8 +65,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-s">
-      <h3 className="text-s font-semibold uppercase tracking-wide text-fg-2">
+    <section className="flex flex-col gap-ui-s">
+      <h3 className="text-ui-s font-ui-semibold uppercase tracking-ui-wide text-fg-2">
         {title}
       </h3>
       {children}
@@ -97,19 +97,19 @@ function ColorSwatch({ token, prefix }: { token: Token; prefix?: string }) {
       ? "var(--color-text-primary)"
       : "var(--surface-raised)";
   return (
-    <div className="flex w-24 flex-col gap-xs">
+    <div className="flex w-24 flex-col gap-ui-xs">
       <div
-        className="flex h-10 items-center justify-center rounded-n"
+        className="flex h-10 items-center justify-center rounded-ui-n"
         style={{
           border: "1px solid var(--color-border)",
           background: isText ? textBg : `var(${token.name})`,
           color: isText ? `var(${token.name})` : undefined,
         }}
       >
-        {isText && <span className="text-l font-semibold">Aa</span>}
+        {isText && <span className="text-ui-l font-ui-semibold">Aa</span>}
       </div>
       <code
-        className="truncate text-s"
+        className="truncate text-ui-s"
         style={{ color: "var(--color-text-primary)" }}
       >
         {shortName(token.name, prefix)}
@@ -172,9 +172,20 @@ export default function TokensPreview() {
     semanticGroups.push({ label: "Other", prefix: "color-", tokens: otherSemantic });
   }
   const fontSizes = tokens.filter((t) => t.name.startsWith("--font-size-"));
-  const fonts = tokens.filter((t) => t.name.startsWith("--font-") && !t.name.startsWith("--font-size-"));
+  const fontWeights = tokens.filter((t) => t.name.startsWith("--font-weight-"));
+  const fonts = tokens.filter(
+    (t) =>
+      t.name.startsWith("--font-") &&
+      !t.name.startsWith("--font-size-") &&
+      !t.name.startsWith("--font-weight-"),
+  );
+  const leadings = tokens.filter((t) => t.name.startsWith("--leading-"));
+  const trackings = tokens.filter((t) => t.name.startsWith("--tracking-"));
   const spaces = tokens.filter((t) => t.name.startsWith("--space-"));
   const radii = tokens.filter((t) => t.name.startsWith("--border-radius-"));
+  const borderWidths = tokens.filter((t) =>
+    t.name.startsWith("--border-width"),
+  );
   const shadows = tokens.filter((t) => t.name.startsWith("--shadow-"));
   const durations = tokens.filter((t) => t.name.startsWith("--duration-"));
   const eases = tokens.filter((t) => t.name.startsWith("--ease-"));
@@ -185,9 +196,13 @@ export default function TokensPreview() {
   const categorized = new Set(
     [
       ...fontSizes,
+      ...fontWeights,
       ...fonts,
+      ...leadings,
+      ...trackings,
       ...spaces,
       ...radii,
+      ...borderWidths,
       ...shadows,
       ...durations,
       ...eases,
@@ -199,20 +214,20 @@ export default function TokensPreview() {
   );
 
   return (
-    <div className="flex flex-col gap-xl">
+    <div className="flex flex-col gap-ui-xl">
       <Section title="Color scales">
-        <div className="flex flex-col gap-m">
+        <div className="flex flex-col gap-ui-m">
           {scaleGroups.map((g) => (
-            <div key={g.scale} className="flex flex-col gap-xs">
-              <code className="text-s text-fg-2">{g.scale}</code>
-              <div className="flex flex-wrap gap-xs">
+            <div key={g.scale} className="flex flex-col gap-ui-xs">
+              <code className="text-ui-s text-fg-2">{g.scale}</code>
+              <div className="flex flex-wrap gap-ui-xs">
                 {g.tokens.map((t) => (
-                  <div key={t.name} className="flex w-16 flex-col gap-xs">
+                  <div key={t.name} className="flex w-16 flex-col gap-ui-xs">
                     <div
-                      className="h-10 rounded-n border border-border-1"
+                      className="h-10 rounded-ui-n border border-border-1"
                       style={{ background: `var(${t.name})` }}
                     />
-                    <code className="text-center text-s text-fg-2">
+                    <code className="text-center text-ui-s text-fg-2">
                       {t.name.match(/\d+/)?.[0]}
                     </code>
                   </div>
@@ -224,16 +239,16 @@ export default function TokensPreview() {
       </Section>
 
       <Section title="Semantic colors">
-        <div className="flex flex-col gap-m">
+        <div className="flex flex-col gap-ui-m">
           {semanticGroups.map((g) => (
-            <div key={g.label} className="flex flex-col gap-xs">
+            <div key={g.label} className="flex flex-col gap-ui-xs">
               <code
-                className="text-s"
+                className="text-ui-s"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {g.label}
               </code>
-              <div className="flex flex-wrap gap-s">
+              <div className="flex flex-wrap gap-ui-s">
                 {g.tokens.map((t) => (
                   <ColorSwatch key={t.name} token={t} prefix={g.prefix} />
                 ))}
@@ -244,13 +259,13 @@ export default function TokensPreview() {
       </Section>
 
       <Section title="Status in context">
-        <div className="flex flex-col gap-s">
+        <div className="flex flex-col gap-ui-s">
           {STATUSES.filter((s) =>
             tokens.some((t) => t.name === `--color-${s}`),
           ).map((s) => (
-            <div key={s} className="flex flex-wrap items-center gap-m">
+            <div key={s} className="flex flex-wrap items-center gap-ui-m">
               <code
-                className="w-20 shrink-0 text-s"
+                className="w-20 shrink-0 text-ui-s"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {s}
@@ -258,7 +273,7 @@ export default function TokensPreview() {
 
               {/* Soft callout: bg + border + base text */}
               <div
-                className="rounded-n px-m py-s text-s"
+                className="rounded-ui-n px-ui-m py-ui-s text-ui-s"
                 style={{
                   background: `var(--color-${s}-bg)`,
                   border: `1px solid var(--color-${s}-border)`,
@@ -270,7 +285,7 @@ export default function TokensPreview() {
 
               {/* Solid badge: solid fill + on text */}
               <span
-                className="rounded-s px-s py-xs text-s font-semibold"
+                className="rounded-ui-s px-ui-s py-ui-xs text-ui-s font-ui-semibold"
                 style={{
                   background: `var(--color-${s}-solid)`,
                   color: `var(--color-${s}-on)`,
@@ -284,10 +299,10 @@ export default function TokensPreview() {
       </Section>
 
       <Section title="Font sizes">
-        <div className="flex flex-col gap-s">
+        <div className="flex flex-col gap-ui-s">
           {fontSizes.map((t) => (
-            <div key={t.name} className="flex items-baseline gap-m">
-              <code className="w-28 shrink-0 text-s text-fg-2">
+            <div key={t.name} className="flex items-baseline gap-ui-m">
+              <code className="w-28 shrink-0 text-ui-s text-fg-2">
                 {shortName(t.name, "font-size-")} · {t.value}
               </code>
               <span className="text-fg-1" style={{ fontSize: `var(${t.name})` }}>
@@ -299,14 +314,14 @@ export default function TokensPreview() {
       </Section>
 
       <Section title="Font families">
-        <div className="flex flex-col gap-s">
+        <div className="flex flex-col gap-ui-s">
           {fonts.map((t) => (
-            <div key={t.name} className="flex items-baseline gap-m">
-              <code className="w-28 shrink-0 text-s text-fg-2">
+            <div key={t.name} className="flex items-baseline gap-ui-m">
+              <code className="w-28 shrink-0 text-ui-s text-fg-2">
                 {shortName(t.name, "font-")}
               </code>
               <span
-                className="text-l text-fg-1"
+                className="text-ui-l text-fg-1"
                 style={{ fontFamily: `var(${t.name})` }}
               >
                 The quick brown fox 1234
@@ -316,32 +331,86 @@ export default function TokensPreview() {
         </div>
       </Section>
 
+      <Section title="Font weights">
+        <div className="flex flex-col gap-ui-s">
+          {fontWeights.map((t) => (
+            <div key={t.name} className="flex items-baseline gap-ui-m">
+              <code className="w-28 shrink-0 text-ui-s text-fg-2">
+                {shortName(t.name, "font-weight-")} · {t.value}
+              </code>
+              <span
+                className="text-ui-l text-fg-1"
+                style={{ fontWeight: `var(${t.name})` }}
+              >
+                The quick brown fox
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Line heights">
+        <div className="flex flex-wrap gap-ui-l">
+          {leadings.map((t) => (
+            <div key={t.name} className="flex flex-col gap-ui-xs">
+              <p
+                className="w-40 text-ui-s text-fg-1"
+                style={{ lineHeight: `var(${t.name})` }}
+              >
+                The quick brown fox jumps over the lazy dog near the riverbank.
+              </p>
+              <code className="text-ui-s text-fg-2">
+                {shortName(t.name, "leading-")} · {t.value}
+              </code>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Letter spacing">
+        <div className="flex flex-col gap-ui-s">
+          {trackings.map((t) => (
+            <div key={t.name} className="flex items-baseline gap-ui-m">
+              <code className="w-28 shrink-0 text-ui-s text-fg-2">
+                {shortName(t.name, "tracking-")} · {t.value}
+              </code>
+              <span
+                className="text-ui-l text-fg-1"
+                style={{ letterSpacing: `var(${t.name})` }}
+              >
+                The quick brown fox
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       <Section title="Spacing">
-        <div className="flex flex-wrap items-end gap-l">
+        <div className="flex flex-wrap items-end gap-ui-l">
           {spaces.map((t) => (
-            <div key={t.name} className="flex flex-col items-center gap-xs">
+            <div key={t.name} className="flex flex-col items-center gap-ui-xs">
               <div
                 className="bg-highlight"
                 style={{ width: `var(${t.name})`, height: `var(${t.name})` }}
               />
-              <code className="text-s text-fg-2">
+              <code className="text-ui-s text-fg-2">
                 {shortName(t.name, "space-")}
               </code>
-              <code className="text-s text-fg-2">{t.value}</code>
+              <code className="text-ui-s text-fg-2">{t.value}</code>
             </div>
           ))}
         </div>
       </Section>
 
       <Section title="Radius">
-        <div className="flex flex-wrap gap-l">
+        <div className="flex flex-wrap gap-ui-l">
           {radii.map((t) => (
-            <div key={t.name} className="flex flex-col gap-xs">
+            <div key={t.name} className="flex flex-col gap-ui-xs">
               <div
                 className="h-16 w-24 border border-border-1 bg-bg-2"
                 style={{ borderRadius: `var(${t.name})` }}
               />
-              <code className="text-s text-fg-2">
+              <code className="text-ui-s text-fg-2">
                 {shortName(t.name, "border-radius-")} · {t.value}
               </code>
             </div>
@@ -349,15 +418,37 @@ export default function TokensPreview() {
         </div>
       </Section>
 
+      {borderWidths.length > 0 && (
+        <Section title="Border width">
+          <div className="flex flex-wrap gap-ui-l">
+            {borderWidths.map((t) => (
+              <div key={t.name} className="flex flex-col gap-ui-xs">
+                <div
+                  className="h-16 w-24 bg-bg-2"
+                  style={{
+                    borderStyle: "solid",
+                    borderColor: "var(--color-border-strong)",
+                    borderWidth: `var(${t.name})`,
+                  }}
+                />
+                <code className="text-ui-s text-fg-2">
+                  {shortName(t.name, "border-width-") || "base"} · {t.value}
+                </code>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       <Section title="Shadow">
-        <div className="flex flex-wrap gap-l py-s">
+        <div className="flex flex-wrap gap-ui-l py-ui-s">
           {shadows.map((t) => (
-            <div key={t.name} className="flex flex-col gap-xs">
+            <div key={t.name} className="flex flex-col gap-ui-xs">
               <div
-                className="h-16 w-28 rounded-n bg-bg-1-light"
+                className="h-16 w-28 rounded-ui-n bg-bg-1-light"
                 style={{ boxShadow: `var(${t.name})` }}
               />
-              <code className="text-s text-fg-2">
+              <code className="text-ui-s text-fg-2">
                 {shortName(t.name, "shadow-")}
               </code>
             </div>
@@ -366,12 +457,12 @@ export default function TokensPreview() {
       </Section>
 
       <Section title="Motion">
-        <div className="flex flex-wrap gap-l">
+        <div className="flex flex-wrap gap-ui-l">
           {/* Durations: bar slides over each duration on hover. */}
           {durations.map((t) => (
-            <div key={t.name} className="flex flex-col gap-xs">
+            <div key={t.name} className="flex flex-col gap-ui-xs">
               <div
-                className="group h-8 w-40 overflow-hidden rounded-s"
+                className="group h-8 w-40 overflow-hidden rounded-ui-s"
                 style={{ background: "var(--surface-sunken)" }}
               >
                 <div
@@ -379,12 +470,12 @@ export default function TokensPreview() {
                   style={{
                     background: "var(--color-accent)",
                     transitionDuration: `var(${t.name})`,
-                    transitionTimingFunction: "var(--ease-out)",
+                    transitionTimingFunction: "var(--ease-ui-out)",
                   }}
                 />
               </div>
               <code
-                className="text-s"
+                className="text-ui-s"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {shortName(t.name, "duration-")} · {t.value} (hover)
@@ -393,9 +484,9 @@ export default function TokensPreview() {
           ))}
           {/* Easings: bar slides with each curve (fixed slow duration). */}
           {eases.map((t) => (
-            <div key={t.name} className="flex flex-col gap-xs">
+            <div key={t.name} className="flex flex-col gap-ui-xs">
               <div
-                className="group h-8 w-40 overflow-hidden rounded-s"
+                className="group h-8 w-40 overflow-hidden rounded-ui-s"
                 style={{ background: "var(--surface-sunken)" }}
               >
                 <div
@@ -407,7 +498,7 @@ export default function TokensPreview() {
                 />
               </div>
               <code
-                className="text-s"
+                className="text-ui-s"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 {shortName(t.name, "ease-")} (hover)
@@ -419,9 +510,9 @@ export default function TokensPreview() {
 
       {focusRing && (
         <Section title="Focus ring">
-          <div className="flex flex-wrap items-center gap-l py-s">
+          <div className="flex flex-wrap items-center gap-ui-l py-ui-s">
             <div
-              className="rounded-n px-m py-s text-s"
+              className="rounded-ui-n px-ui-m py-ui-s text-ui-s"
               style={{
                 background: "var(--surface-raised)",
                 border: "1px solid var(--color-border)",
@@ -432,7 +523,7 @@ export default function TokensPreview() {
               :focus-visible
             </div>
             <code
-              className="text-s"
+              className="text-ui-s"
               style={{ color: "var(--color-text-secondary)" }}
             >
               focus-ring · {focusRing.value}
@@ -443,13 +534,13 @@ export default function TokensPreview() {
 
       {rest.length > 0 && (
         <Section title="Other">
-          <div className="flex flex-col gap-xs">
+          <div className="flex flex-col gap-ui-xs">
             {rest.map((t) => (
-              <div key={t.name} className="flex items-baseline gap-m">
-                <code className="w-48 shrink-0 text-s text-fg-1">
+              <div key={t.name} className="flex items-baseline gap-ui-m">
+                <code className="w-48 shrink-0 text-ui-s text-fg-1">
                   {shortName(t.name)}
                 </code>
-                <code className="truncate text-s text-fg-2">{t.value}</code>
+                <code className="truncate text-ui-s text-fg-2">{t.value}</code>
               </div>
             ))}
           </div>

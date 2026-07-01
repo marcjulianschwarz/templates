@@ -25,7 +25,7 @@ const columns: Column<Invoice>[] = [
   {
     key: "id",
     header: "Invoice",
-    cell: (r) => <span className="font-mono text-s">{r.id}</span>,
+    cell: (r) => <span className="font-ui-mono text-ui-s">{r.id}</span>,
     sortValue: (r) => r.id,
   },
   {
@@ -39,7 +39,7 @@ const columns: Column<Invoice>[] = [
     header: "Status",
     cell: (r) => (
       <span
-        className={`inline-flex rounded-s px-s py-xs text-s font-semibold capitalize ${statusClass[r.status]}`}
+        className={`inline-flex rounded-ui-s px-ui-s py-ui-xs text-ui-s font-ui-semibold capitalize ${statusClass[r.status]}`}
       >
         {r.status}
       </span>

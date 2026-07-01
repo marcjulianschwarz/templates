@@ -26,7 +26,7 @@ export function CopyButton({ text }: { text: string }) {
     <Button
       variant={copied ? "primary" : "default"}
       onClick={copy}
-      className="!p-s"
+      className="!p-ui-s"
       aria-label={copied ? "Copied!" : "Copy markdown"}
       title={copied ? "Copied!" : "Copy markdown"}
     >

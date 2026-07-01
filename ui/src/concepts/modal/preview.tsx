@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "../button/component";
-import { useRecipe } from "../../themes/ThemeProvider";
 import {
   Modal,
   type ModalLayout,
@@ -25,18 +24,17 @@ export default function ModalPreview() {
   const [open, setOpen] = useState<ModalLayout | null>(null);
   const [enter, setEnter] = useState<ModalEnter>("pop");
   const [width, setWidth] = useState<ModalWidth>("sm");
-  const recipe = useRecipe("modal");
 
   return (
-    <div className="flex flex-col gap-l">
-      <div className="flex flex-col gap-s">
-        <span className="text-s text-ui-secondary">Animation</span>
-        <div className="flex flex-wrap gap-xs">
+    <div className="flex flex-col gap-ui-l">
+      <div className="flex flex-col gap-ui-s">
+        <span className="text-ui-s text-ui-secondary">Animation</span>
+        <div className="flex flex-wrap gap-ui-xs">
           {ENTERS.map((e) => (
             <button
               key={e.value}
               onClick={() => setEnter(e.value)}
-              className={`rounded-s border px-s py-xs text-s ${
+              className={`rounded-ui-s border px-ui-s py-ui-xs text-ui-s ${
                 e.value === enter
                   ? "border-ui-accent bg-ui-accent-soft text-ui-primary"
                   : "border-ui-border text-ui-secondary hover:border-ui-border-strong hover:text-ui-primary"
@@ -48,14 +46,14 @@ export default function ModalPreview() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-s">
-        <span className="text-s text-ui-secondary">Width</span>
-        <div className="flex flex-wrap gap-xs">
+      <div className="flex flex-col gap-ui-s">
+        <span className="text-ui-s text-ui-secondary">Width</span>
+        <div className="flex flex-wrap gap-ui-xs">
           {WIDTHS.map((w) => (
             <button
               key={w}
               onClick={() => setWidth(w)}
-              className={`rounded-s border px-s py-xs text-s uppercase ${
+              className={`rounded-ui-s border px-ui-s py-ui-xs text-ui-s uppercase ${
                 w === width
                   ? "border-ui-accent bg-ui-accent-soft text-ui-primary"
                   : "border-ui-border text-ui-secondary hover:border-ui-border-strong hover:text-ui-primary"
@@ -67,7 +65,7 @@ export default function ModalPreview() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-s">
+      <div className="flex flex-wrap gap-ui-s">
         <Button variant="primary" onClick={() => setOpen("plain")}>
           Plain
         </Button>
@@ -75,8 +73,8 @@ export default function ModalPreview() {
       </div>
       {open && (
         <Modal
-          layout={open ?? recipe.layout}
-          enter={enter ?? recipe.enter}
+          layout={open}
+          enter={enter}
           width={width}
           title="Delete project?"
           onClose={() => setOpen(null)}

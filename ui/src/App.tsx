@@ -3,7 +3,6 @@ import { concepts } from "./concepts/registry";
 import { Sidebar, SidebarItem } from "./concepts/sidebar/component";
 import { CopyButton } from "./gallery/CopyButton";
 import { Markdown } from "./gallery/Markdown";
-import { useTheme } from "./themes/ThemeProvider";
 
 export default function App() {
   const [activeId, setActiveId] = useState(concepts[0]?.id ?? "");
@@ -16,7 +15,6 @@ export default function App() {
         title="UI Concepts"
         collapsed={collapsed}
         onCollapsedChange={setCollapsed}
-        footer={<ThemeSwitcher collapsed={collapsed} />}
       >
         {concepts.map((c) => (
           <SidebarItem
@@ -29,32 +27,32 @@ export default function App() {
           </SidebarItem>
         ))}
         {concepts.length === 0 && (
-          <p className="text-s text-ui-secondary">
+          <p className="text-ui-s text-ui-secondary">
             No concepts yet. Add one under <code>src/concepts/</code>.
           </p>
         )}
       </Sidebar>
 
       {active && (
-        <main className="flex flex-1 flex-col gap-l p-xl">
+        <main className="flex flex-1 flex-col gap-ui-l p-ui-xl">
           <header>
-            <h2 className="text-xl">{active.title}</h2>
+            <h2 className="text-ui-xl">{active.title}</h2>
             {active.summary && (
-              <p className="mt-s text-fg-2">{active.summary}</p>
+              <p className="mt-ui-s text-fg-2">{active.summary}</p>
             )}
           </header>
 
           <section>
             <SectionLabel>Preview</SectionLabel>
-            <div className="flex min-h-64 items-center justify-center rounded-n border border-border-1 bg-bg-1-light p-xl shadow-normal">
+            <div className="flex min-h-64 items-center justify-center rounded-ui-n border border-border-1 bg-bg-1-light p-ui-xl shadow-ui-normal">
               <active.Preview />
             </div>
           </section>
 
           <section>
             <SectionLabel>Description</SectionLabel>
-            <div className="relative rounded-n border border-border-1 bg-bg-1-light p-l shadow-normal">
-              <div className="absolute right-l top-l">
+            <div className="relative rounded-ui-n border border-border-1 bg-bg-1-light p-ui-l shadow-ui-normal">
+              <div className="absolute right-ui-l top-ui-l">
                 <CopyButton text={active.markdown} />
               </div>
               <Markdown source={active.markdown} />
@@ -70,39 +68,11 @@ export default function App() {
 function InitialIcon({ title }: { title: string }) {
   return (
     <span
-      className="flex size-5 items-center justify-center text-m font-semibold leading-none"
+      className="flex size-5 items-center justify-center text-ui-m font-ui-semibold leading-none"
       aria-hidden="true"
     >
       {title.trim().charAt(0).toUpperCase()}
     </span>
-  );
-}
-
-function ThemeSwitcher({ collapsed = false }: { collapsed?: boolean }) {
-  const { themes, activeTheme, setActiveId } = useTheme();
-  // Collapsed: the rail is too narrow for the full select + label, but a bare
-  // <select> still works as a compact theme picker.
-  return (
-    <div>
-      {!collapsed && (
-        <p className="mb-s text-s font-semibold uppercase tracking-wide text-ui-secondary">
-          Theme
-        </p>
-      )}
-      <select
-        value={activeTheme.id}
-        onChange={(e) => setActiveId(e.target.value)}
-        aria-label="Theme"
-        title={collapsed ? "Theme" : undefined}
-        className="w-full rounded-n border border-ui-border bg-ui-surface-raised px-s py-s text-m text-ui-primary"
-      >
-        {themes.map((t) => (
-          <option key={t.id} value={t.id}>
-            {t.name}
-          </option>
-        ))}
-      </select>
-    </div>
   );
 }
 
@@ -115,7 +85,7 @@ function SectionLabel({
 }) {
   return (
     <p
-      className={`mb-s text-s font-semibold uppercase tracking-wide text-fg-2 ${className}`}
+      className={`mb-ui-s text-ui-s font-ui-semibold uppercase tracking-ui-wide text-fg-2 ${className}`}
     >
       {children}
     </p>

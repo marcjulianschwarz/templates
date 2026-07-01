@@ -47,7 +47,7 @@ export const Shake = forwardRef<ShakeHandle, { children: ReactNode }>(
  */
 export default function ShakePreview() {
   return (
-    <div className="flex flex-wrap items-start justify-center gap-xl">
+    <div className="flex flex-wrap items-start justify-center gap-ui-xl">
       <PinDemo />
       <ButtonDemo />
     </div>
@@ -68,16 +68,16 @@ function PinDemo() {
   };
 
   return (
-    <div className="flex flex-col items-center gap-m">
+    <div className="flex flex-col items-center gap-ui-m">
       <Shake ref={ref}>
-        <div className="flex flex-col gap-s rounded-n border border-border-1 bg-bg-1-light p-l shadow-normal">
-          <span className="text-s text-fg-2">Enter PIN (try 1234)</span>
+        <div className="flex flex-col gap-ui-s rounded-ui-n border border-border-1 bg-bg-1-light p-ui-l shadow-ui-normal">
+          <span className="text-ui-s text-fg-2">Enter PIN (try 1234)</span>
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
             placeholder="••••"
-            className="w-48 rounded-s border border-border-1 bg-bg-1 px-n py-s text-m text-fg-1 outline-none"
+            className="w-48 rounded-ui-s border border-border-1 bg-bg-1 px-ui-n py-ui-s text-ui-m text-fg-1 outline-none"
           />
         </div>
       </Shake>
@@ -92,8 +92,8 @@ function PinDemo() {
 function ButtonDemo() {
   const ref = useRef<ShakeHandle>(null);
   return (
-    <div className="flex flex-col items-center gap-m">
-      <span className="text-s text-fg-2">Click to reject</span>
+    <div className="flex flex-col items-center gap-ui-m">
+      <span className="text-ui-s text-fg-2">Click to reject</span>
       <Shake ref={ref}>
         <Button variant="danger" onClick={() => ref.current?.shake()}>
           Can't do that

@@ -222,7 +222,7 @@ structural layer is there when values aren't enough:
    working example.
 
 When a concept can't be themed purely through tokens, that's usually a missing
-token (add it to `TokenName` in `src/themes/types.ts` and `styles/tokens.css`) —
+token (add it to `TokenName` in `src/themes/types.ts` and `src/concepts/tokens/tokens.css`) —
 reach for a **recipe** only for genuinely structural differences.
 
 ## Layout
@@ -239,7 +239,7 @@ src/
   App.tsx       the gallery UI
 ```
 
-Styling is Tailwind, driven by the design tokens in `src/styles/tokens.css`
+Styling is Tailwind, driven by the design tokens in `src/concepts/tokens/tokens.css`
 (mapped to utilities like `bg-bg-1`, `text-fg-1`, `shadow-normal` in
 `tailwind.config.js`). At runtime `ThemeProvider` overrides those token values
 per the active theme. Light/dark follow the system color scheme.

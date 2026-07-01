@@ -43,15 +43,15 @@ export default function ToastPreview() {
   ];
 
   return (
-    <div className="flex flex-col gap-l">
-      <div className="flex flex-col gap-s">
-        <span className="text-s text-ui-secondary">Position</span>
-        <div className="grid grid-cols-3 gap-xs">
+    <div className="flex flex-col gap-ui-l">
+      <div className="flex flex-col gap-ui-s">
+        <span className="text-ui-s text-ui-secondary">Position</span>
+        <div className="grid grid-cols-3 gap-ui-xs">
           {POSITIONS.map((p) => (
             <button
               key={p}
               onClick={() => setPosition(p)}
-              className={`rounded-s border px-s py-xs text-s ${
+              className={`rounded-ui-s border px-ui-s py-ui-xs text-ui-s ${
                 p === position
                   ? "border-ui-accent bg-ui-accent-soft text-ui-primary"
                   : "border-ui-border text-ui-secondary hover:border-ui-border-strong hover:text-ui-primary"
@@ -63,7 +63,7 @@ export default function ToastPreview() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-s">
+      <div className="flex flex-wrap gap-ui-s">
         {samples.map((s) => (
           <Button key={s.status} onClick={() => push(s.status, s.message)}>
             {s.label}

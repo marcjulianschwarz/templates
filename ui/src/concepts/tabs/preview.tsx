@@ -17,17 +17,17 @@ export default function TabsPreview() {
         </TabList>
 
         <TabPanel value="overview">
-          <p className="text-m text-ui-secondary">
+          <p className="text-ui-m text-ui-secondary">
             A high-level summary lives here. Use arrow keys to move between tabs.
           </p>
         </TabPanel>
         <TabPanel value="activity">
-          <p className="text-m text-ui-secondary">
+          <p className="text-ui-m text-ui-secondary">
             The activity feed shows recent changes.
           </p>
         </TabPanel>
         <TabPanel value="settings">
-          <p className="text-m text-ui-secondary">
+          <p className="text-ui-m text-ui-secondary">
             Settings and preferences are configured on this panel.
           </p>
         </TabPanel>

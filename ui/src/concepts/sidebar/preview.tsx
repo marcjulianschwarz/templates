@@ -45,7 +45,7 @@ export default function SidebarPreview() {
   const [active, setActive] = useState("dashboards");
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <div className="flex h-72 w-full overflow-hidden rounded-n border border-ui-border">
+    <div className="flex h-72 w-full overflow-hidden rounded-ui-n border border-ui-border">
       <Sidebar
         title="wframe"
         collapsed={collapsed}
@@ -55,7 +55,7 @@ export default function SidebarPreview() {
         footer={
           <>
             {!collapsed && (
-              <p className="mb-s truncate text-s text-ui-secondary">you@example.com</p>
+              <p className="mb-ui-s truncate text-ui-s text-ui-secondary">you@example.com</p>
             )}
             <SidebarItem icon={<LogOut size={16} />}>Sign out</SidebarItem>
           </>
@@ -77,7 +77,7 @@ export default function SidebarPreview() {
         ))}
       </Sidebar>
       <main className="grid flex-1 place-items-center bg-ui-surface-base text-ui-secondary">
-        <span className="text-m">{active} content</span>
+        <span className="text-ui-m">{active} content</span>
       </main>
     </div>
   );

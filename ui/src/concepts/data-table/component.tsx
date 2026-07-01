@@ -94,11 +94,11 @@ export function DataTable<Row>({
 
   return (
     <div
-      className={`overflow-x-auto rounded-n border border-ui-border ${className}`}
+      className={`overflow-x-auto rounded-ui-n border border-ui-border ${className}`}
     >
-      <table className="w-full border-collapse text-m text-ui-primary">
+      <table className="w-full border-collapse text-ui-m text-ui-primary">
         {caption && (
-          <caption className="px-m py-s text-left text-s text-ui-muted">
+          <caption className="px-ui-m py-ui-s text-left text-ui-s text-ui-muted">
             {caption}
           </caption>
         )}
@@ -117,7 +117,7 @@ export function DataTable<Row>({
                   key={column.key}
                   scope="col"
                   aria-sort={sortable ? ariaSort : undefined}
-                  className={`px-m py-s font-semibold text-s text-ui-secondary ${
+                  className={`px-ui-m py-ui-s font-ui-semibold text-ui-s text-ui-secondary ${
                     alignClass[column.align ?? "left"]
                   } ${column.className ?? ""}`}
                 >
@@ -125,7 +125,7 @@ export function DataTable<Row>({
                     <button
                       type="button"
                       onClick={() => toggleSort(column)}
-                      className="inline-flex items-center gap-xs font-semibold transition-colors duration-fast ease-out hover:text-ui-primary focus:outline-none focus-visible:text-ui-primary"
+                      className="inline-flex items-center gap-ui-xs font-ui-semibold transition-colors duration-ui-fast ease-ui-out hover:text-ui-primary focus:outline-none focus-visible:text-ui-primary"
                     >
                       {column.header}
                       <SortGlyph
@@ -146,7 +146,7 @@ export function DataTable<Row>({
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-m py-l text-center text-m text-ui-muted"
+                className="px-ui-m py-ui-l text-center text-ui-m text-ui-muted"
               >
                 {empty}
               </td>
@@ -169,7 +169,7 @@ export function DataTable<Row>({
                         }
                       : undefined
                   }
-                  className={`border-b border-ui-border-subtle last:border-b-0 transition-colors duration-fast ease-out ${
+                  className={`border-b border-ui-border-subtle last:border-b-0 transition-colors duration-ui-fast ease-ui-out ${
                     interactive
                       ? "cursor-pointer hover:bg-ui-surface-hover focus:outline-none focus-visible:bg-ui-surface-hover"
                       : ""
@@ -178,7 +178,7 @@ export function DataTable<Row>({
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className={`px-m py-s ${
+                      className={`px-ui-m py-ui-s ${
                         alignClass[column.align ?? "left"]
                       } ${column.className ?? ""}`}
                     >
@@ -206,7 +206,7 @@ function SortGlyph({
   return (
     <span
       aria-hidden="true"
-      className={`text-s leading-none transition-opacity duration-fast ease-out ${
+      className={`text-ui-s leading-none transition-opacity duration-ui-fast ease-ui-out ${
         active ? "opacity-100 text-ui-accent" : "opacity-30"
       }`}
     >

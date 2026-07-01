@@ -8,8 +8,8 @@ import { Spinner } from "./component";
  */
 export default function SpinnerPreview() {
   return (
-    <div className="flex flex-col gap-l">
-      <div className="flex items-end gap-l">
+    <div className="flex flex-col gap-ui-l">
+      <div className="flex items-end gap-ui-l">
         <Demo label="Small">
           <Spinner size="s" />
         </Demo>
@@ -24,7 +24,7 @@ export default function SpinnerPreview() {
         </Demo>
       </div>
 
-      <div className="flex items-end gap-l">
+      <div className="flex items-end gap-ui-l">
         <Demo label="Fast (0.8s)">
           <Spinner speed="fast" />
         </Demo>
@@ -37,7 +37,7 @@ export default function SpinnerPreview() {
       </div>
 
       {/* In context: a button that's loading. */}
-      <Button variant="primary" disabled className="gap-s">
+      <Button variant="primary" disabled className="gap-ui-s">
         <Spinner size="s" className="text-ui-on-accent" />
         Saving…
       </Button>
@@ -47,9 +47,9 @@ export default function SpinnerPreview() {
 
 function Demo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-s">
+    <div className="flex flex-col items-center gap-ui-s">
       <div className="flex h-9 items-center justify-center">{children}</div>
-      <span className="text-s text-ui-secondary">{label}</span>
+      <span className="text-ui-s text-ui-secondary">{label}</span>
     </div>
   );
 }
