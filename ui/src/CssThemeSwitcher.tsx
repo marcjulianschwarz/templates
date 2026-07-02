@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 // scoped rules win over the base :root regardless of load order. Pure CSS swap.
 import "./concepts/tokens/tokens-ayu.css";
 import "./concepts/tokens/tokens-forest.css";
+import "./concepts/tokens/tokens-black.css";
 
 const THEMES = [
   { id: "default", label: "Default" },
   { id: "ayu", label: "Ayu" },
   { id: "forest", label: "Forest" },
+  { id: "black", label: "Black" },
 ] as const;
 
 type ThemeId = (typeof THEMES)[number]["id"];

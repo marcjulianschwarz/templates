@@ -1,0 +1,221 @@
+/*
+    "Black" theme — VARIABLES ONLY.
+    No @tailwind / reset here: those live once in tokens.css. A theme file
+    only re-declares :root tokens, so swapping it just changes values against
+    the single compiled utility layer.
+
+    Personality: monochrome. Near-black ink as the brand/accent (filled
+    buttons, headings) on cool slate-blue neutrals, generous rounded corners,
+    soft shadows. No colored brand hue — status colors stay for meaning.
+
+    Scoped to [data-theme="black"] on <html> so it deterministically beats the
+    base :root tokens regardless of stylesheet load order.
+*/
+
+:root[data-theme="black"] {
+    color-scheme: light dark;
+
+    /* Tier 1: primitive color scales. Brand ramp is a neutral near-black. */
+    --brand-100: #e2e8f0;
+    --brand-300: #94a3b8;
+    --brand-500: #1e293b; /* slate ink — the accent fill */
+    --brand-700: #0f172a; /* near-black */
+    --brand-900: #020617;
+
+    --red-100: #fee2e2;
+    --red-300: #fca5a5;
+    --red-500: #ef4444;
+    --red-700: #b91c1c;
+    --red-900: #7f1d1d;
+
+    --green-100: #dcfce7;
+    --green-300: #86efac;
+    --green-500: #22c55e;
+    --green-700: #15803d;
+    --green-900: #14532d;
+
+    --blue-100: #dbeafe;
+    --blue-300: #93c5fd;
+    --blue-500: #3b82f6;
+    --blue-700: #1d4ed8;
+    --blue-900: #1e3a8a;
+
+    --yellow-100: #fef9c3;
+    --yellow-300: #fde047;
+    --yellow-500: #eab308;
+    --yellow-700: #a16207;
+    --yellow-900: #713f12;
+
+    --orange-100: #ffedd5;
+    --orange-300: #fdba74;
+    --orange-500: #f97316;
+    --orange-700: #c2410c;
+    --orange-900: #7c2d12;
+
+    /* Neutral ramp — cool slate-blue tint (matches the screenshot). */
+    --gray-50: rgb(248, 250, 252); /* #f8fafc page bg */
+    --gray-100: rgb(241, 245, 249); /* #f1f5f9 sunken */
+    --gray-200: rgb(226, 232, 240); /* #e2e8f0 border/hover */
+    --gray-300: rgb(203, 213, 225); /* #cbd5e1 */
+    --gray-400: rgb(148, 163, 184); /* #94a3b8 */
+    --gray-500: rgb(148, 163, 184); /* #94a3b8 muted/placeholder */
+    --gray-600: rgb(100, 116, 139); /* #64748b secondary */
+    --gray-900: rgb(15, 23, 42); /* #0f172a ink */
+    --white: rgb(255, 255, 255);
+    --black: rgb(0, 0, 0);
+
+    --pure-white: rgb(255, 255, 255);
+    --pure-black: rgb(0, 0, 0);
+
+    /* Tier 2: semantic tokens. */
+    --surface-base: var(--gray-50);
+    --surface-raised: var(--white);
+    --surface-sunken: var(--gray-100);
+    --surface-hover: var(--gray-200);
+    --surface-active: var(--gray-400);
+    --surface-disabled: var(--gray-100);
+
+    --color-text-primary: var(--gray-900);
+    --color-text-secondary: var(--gray-600);
+    --color-text-muted: var(--gray-500);
+    --color-text-inverse: var(--white);
+    --color-text-link: var(--color-accent);
+
+    --color-accent: var(--brand-700); /* near-black filled controls */
+    --color-accent-strong: var(--brand-900);
+    --color-accent-soft: color-mix(in srgb, var(--brand-700) 8%, transparent);
+    --color-text-on-accent: var(--pure-white);
+
+    --color-danger: var(--red-700);
+    --color-danger-bg: var(--red-100);
+    --color-danger-border: var(--red-300);
+    --color-danger-solid: var(--red-500);
+    --color-danger-on: var(--pure-white);
+
+    --color-success: var(--green-700);
+    --color-success-bg: var(--green-100);
+    --color-success-border: var(--green-300);
+    --color-success-solid: var(--green-500);
+    --color-success-on: var(--pure-white);
+
+    --color-warning: var(--yellow-700);
+    --color-warning-bg: var(--yellow-100);
+    --color-warning-border: var(--yellow-300);
+    --color-warning-solid: var(--yellow-500);
+    --color-warning-on: var(--pure-black);
+
+    --color-info: var(--blue-700);
+    --color-info-bg: var(--blue-100);
+    --color-info-border: var(--blue-300);
+    --color-info-solid: var(--blue-500);
+    --color-info-on: var(--pure-black);
+
+    --color-overlay: rgba(2, 6, 23, 0.5);
+
+    /* Borders — soft slate outlines. */
+    --color-border-subtle: var(--gray-200);
+    --color-border: var(--gray-200);
+    --color-border-strong: var(--gray-400);
+    --color-border-focus: var(--color-accent);
+
+    --font-sans:
+        -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    --font-mono:
+        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+
+    --font-size-s: 0.8rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.2rem;
+    --font-size-xl: 2rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --leading-tight: 1.15;
+    --leading-snug: 1.35;
+    --leading-normal: 1.55;
+
+    --tracking-tight: -0.02em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.02em;
+
+    --space-xs: 0.2rem;
+    --space-s: 0.5rem;
+    --space-n: 0.8rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+
+    /* Generous rounding — the pill inputs / rounded buttons in the mock. */
+    --border-radius-s: 0.5rem;
+    --border-radius-n: 0.9rem;
+
+    --border-width: 1px;
+    --border-width-thick: 2px;
+
+    /* Soft, low shadows against the light slate page. */
+    --shadow-normal:
+        0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-high:
+        0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+    --duration-fast: 120ms;
+    --duration-base: 180ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    --duration-spin: 0.8s;
+    --duration-spin-fast: 0.6s;
+    --duration-spin-faster: 0.4s;
+
+    --focus-ring: inset 0 0 0 2px var(--color-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="black"] {
+        color-scheme: dark;
+
+        /* True-black dark mode: the accent inverts to a near-white fill so
+           it stays "the strong control" against the black page. */
+        --gray-50: rgb(9, 9, 11); /* #09090b page */
+        --gray-100: rgb(24, 24, 27); /* #18181b sunken */
+        --gray-200: rgb(39, 39, 42); /* #27272a border/hover */
+        --gray-300: rgb(39, 39, 42);
+        --gray-400: rgb(63, 63, 70);
+        --gray-500: rgb(113, 113, 122); /* muted */
+        --gray-600: rgb(161, 161, 170); /* secondary */
+        --gray-900: rgb(244, 244, 245); /* ink */
+        --white: rgb(24, 24, 27); /* raised surface */
+
+        --color-accent: var(--gray-900); /* near-white fill */
+        --color-accent-strong: var(--white);
+        --color-accent-soft: color-mix(in srgb, var(--gray-900) 12%, transparent);
+        --color-text-on-accent: rgb(9, 9, 11);
+
+        --color-danger: var(--red-300);
+        --color-danger-bg: var(--red-900);
+        --color-danger-border: var(--red-700);
+
+        --color-success: var(--green-300);
+        --color-success-bg: var(--green-900);
+        --color-success-border: var(--green-700);
+
+        --color-warning: var(--yellow-300);
+        --color-warning-bg: var(--yellow-900);
+        --color-warning-border: var(--yellow-700);
+
+        --color-info: var(--blue-300);
+        --color-info-bg: var(--blue-900);
+        --color-info-border: var(--blue-700);
+
+        --color-overlay: rgba(0, 0, 0, 0.7);
+
+        --shadow-normal:
+            0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+        --shadow-high:
+            0 8px 24px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+}

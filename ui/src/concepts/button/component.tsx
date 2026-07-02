@@ -1,9 +1,11 @@
-import { type ButtonHTMLAttributes } from "react";
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
 
 type Variant = "default" | "primary" | "ghost" | "danger";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 }
 
 const variantClass: Record<Variant, string> = {
@@ -20,12 +22,23 @@ const variantClass: Record<Variant, string> = {
 export function Button({
   variant = "default",
   className = "",
+  leftIcon,
+  rightIcon,
+  children,
   ...rest
 }: Props) {
   return (
     <button
       className={`inline-flex items-center justify-center gap-ui-s px-ui-m py-ui-s rounded-ui-s font-ui-semibold text-ui-m leading-none transition-all duration-ui-fast ease-ui-out active:translate-y-px disabled:opacity-50 disabled:pointer-events-none ${variantClass[variant]} ${className}`}
       {...rest}
-    />
+    >
+      {leftIcon && (
+        <span className="inline-flex shrink-0 items-center">{leftIcon}</span>
+      )}
+      {children}
+      {rightIcon && (
+        <span className="inline-flex shrink-0 items-center">{rightIcon}</span>
+      )}
+    </button>
   );
 }
