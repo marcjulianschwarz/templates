@@ -15,163 +15,163 @@
     color-scheme: light dark;
 
     /* Tier 1: primitive color scales. Ayu orange as the brand ramp. */
-    --brand-100: #fff1e0;
-    --brand-300: #ffcb8a;
-    --brand-500: #ff8f40; /* ayu orange */
-    --brand-700: #e06a1f;
-    --brand-900: #8a3d0e;
+    --ui-brand-100: #fff1e0;
+    --ui-brand-300: #ffcb8a;
+    --ui-brand-500: #ff8f40; /* ayu orange */
+    --ui-brand-700: #e06a1f;
+    --ui-brand-900: #8a3d0e;
 
-    --red-100: #ffe3e3;
-    --red-300: #ff9a9a;
-    --red-500: #f26d78; /* ayu-ish soft red */
-    --red-700: #c23b46;
-    --red-900: #6e1f26;
+    --ui-red-100: #ffe3e3;
+    --ui-red-300: #ff9a9a;
+    --ui-red-500: #f26d78; /* ayu-ish soft red */
+    --ui-red-700: #c23b46;
+    --ui-red-900: #6e1f26;
 
-    --green-100: #e5f5d8;
-    --green-300: #bfe08a;
-    --green-500: #7fd962; /* ayu green */
-    --green-700: #4f9e35;
-    --green-900: #2a5417;
+    --ui-green-100: #e5f5d8;
+    --ui-green-300: #bfe08a;
+    --ui-green-500: #7fd962; /* ayu green */
+    --ui-green-700: #4f9e35;
+    --ui-green-900: #2a5417;
 
-    --blue-100: #dcefff;
-    --blue-300: #8fc7ff;
-    --blue-500: #59c2ff; /* ayu blue */
-    --blue-700: #2b8fd6;
-    --blue-900: #154a70;
+    --ui-blue-100: #dcefff;
+    --ui-blue-300: #8fc7ff;
+    --ui-blue-500: #59c2ff; /* ayu blue */
+    --ui-blue-700: #2b8fd6;
+    --ui-blue-900: #154a70;
 
-    --yellow-100: #fff4d6;
-    --yellow-300: #ffdd8a;
-    --yellow-500: #ffcc66; /* ayu yellow */
-    --yellow-700: #cc9a33;
-    --yellow-900: #6e5115;
+    --ui-yellow-100: #fff4d6;
+    --ui-yellow-300: #ffdd8a;
+    --ui-yellow-500: #ffcc66; /* ayu yellow */
+    --ui-yellow-700: #cc9a33;
+    --ui-yellow-900: #6e5115;
 
-    --orange-100: #fff1e0;
-    --orange-300: #ffcb8a;
-    --orange-500: #ff8f40;
-    --orange-700: #e06a1f;
-    --orange-900: #8a3d0e;
+    --ui-orange-100: #fff1e0;
+    --ui-orange-300: #ffcb8a;
+    --ui-orange-500: #ff8f40;
+    --ui-orange-700: #e06a1f;
+    --ui-orange-900: #8a3d0e;
 
     /* Neutral ramp — cool slate ink (ayu light-ish). */
-    --gray-50: rgb(250, 250, 250);
-    --gray-100: rgb(242, 243, 245);
-    --gray-200: rgb(230, 232, 235);
-    --gray-300: rgb(214, 217, 222);
-    --gray-400: rgb(178, 183, 191);
-    --gray-500: rgb(140, 146, 156);
-    --gray-600: rgb(94, 100, 112);
-    --gray-900: rgb(30, 34, 42);
-    --white: rgb(255, 255, 255);
-    --black: rgb(0, 0, 0);
+    --ui-gray-50: rgb(250, 250, 250);
+    --ui-gray-100: rgb(242, 243, 245);
+    --ui-gray-200: rgb(230, 232, 235);
+    --ui-gray-300: rgb(214, 217, 222);
+    --ui-gray-400: rgb(178, 183, 191);
+    --ui-gray-500: rgb(140, 146, 156);
+    --ui-gray-600: rgb(94, 100, 112);
+    --ui-gray-900: rgb(30, 34, 42);
+    --ui-white: rgb(255, 255, 255);
+    --ui-black: rgb(0, 0, 0);
 
-    --pure-white: rgb(255, 255, 255);
-    --pure-black: rgb(0, 0, 0);
+    --ui-pure-white: rgb(255, 255, 255);
+    --ui-pure-black: rgb(0, 0, 0);
 
     /* Tier 2: semantic tokens. */
-    --surface-base: var(--gray-50);
-    --surface-raised: var(--white);
-    --surface-sunken: var(--gray-100);
-    --surface-hover: var(--gray-200);
-    --surface-active: var(--gray-400);
-    --surface-disabled: var(--gray-100);
+    --ui-surface-base: var(--ui-gray-50);
+    --ui-surface-raised: var(--ui-white);
+    --ui-surface-sunken: var(--ui-gray-100);
+    --ui-surface-hover: var(--ui-gray-200);
+    --ui-surface-active: var(--ui-gray-400);
+    --ui-surface-disabled: var(--ui-gray-100);
 
-    --color-text-primary: var(--gray-900);
-    --color-text-secondary: var(--gray-600);
-    --color-text-muted: var(--gray-500);
-    --color-text-inverse: var(--white);
-    --color-text-link: var(--color-accent);
+    --ui-color-text-primary: var(--ui-gray-900);
+    --ui-color-text-secondary: var(--ui-gray-600);
+    --ui-color-text-muted: var(--ui-gray-500);
+    --ui-color-text-inverse: var(--ui-white);
+    --ui-color-text-link: var(--ui-color-accent);
 
-    --color-accent: var(--brand-500);
-    --color-accent-strong: var(--brand-700);
-    --color-accent-soft: color-mix(in srgb, var(--brand-500) 14%, transparent);
-    --color-text-on-accent: var(--pure-black); /* dark text reads better on orange */
+    --ui-color-accent: var(--ui-brand-500);
+    --ui-color-accent-strong: var(--ui-brand-700);
+    --ui-color-accent-soft: color-mix(in srgb, var(--ui-brand-500) 14%, transparent);
+    --ui-color-text-on-accent: var(--ui-pure-black); /* dark text reads better on orange */
 
-    --color-danger: var(--red-700);
-    --color-danger-bg: var(--red-100);
-    --color-danger-border: var(--red-300);
-    --color-danger-solid: var(--red-500);
-    --color-danger-on: var(--pure-white);
+    --ui-color-danger: var(--ui-red-700);
+    --ui-color-danger-bg: var(--ui-red-100);
+    --ui-color-danger-border: var(--ui-red-300);
+    --ui-color-danger-solid: var(--ui-red-500);
+    --ui-color-danger-on: var(--ui-pure-white);
 
-    --color-success: var(--green-700);
-    --color-success-bg: var(--green-100);
-    --color-success-border: var(--green-300);
-    --color-success-solid: var(--green-500);
-    --color-success-on: var(--pure-black);
+    --ui-color-success: var(--ui-green-700);
+    --ui-color-success-bg: var(--ui-green-100);
+    --ui-color-success-border: var(--ui-green-300);
+    --ui-color-success-solid: var(--ui-green-500);
+    --ui-color-success-on: var(--ui-pure-black);
 
-    --color-warning: var(--yellow-700);
-    --color-warning-bg: var(--yellow-100);
-    --color-warning-border: var(--yellow-300);
-    --color-warning-solid: var(--yellow-500);
-    --color-warning-on: var(--pure-black);
+    --ui-color-warning: var(--ui-yellow-700);
+    --ui-color-warning-bg: var(--ui-yellow-100);
+    --ui-color-warning-border: var(--ui-yellow-300);
+    --ui-color-warning-solid: var(--ui-yellow-500);
+    --ui-color-warning-on: var(--ui-pure-black);
 
-    --color-info: var(--blue-700);
-    --color-info-bg: var(--blue-100);
-    --color-info-border: var(--blue-300);
-    --color-info-solid: var(--blue-500);
-    --color-info-on: var(--pure-black);
+    --ui-color-info: var(--ui-blue-700);
+    --ui-color-info-bg: var(--ui-blue-100);
+    --ui-color-info-border: var(--ui-blue-300);
+    --ui-color-info-solid: var(--ui-blue-500);
+    --ui-color-info-on: var(--ui-pure-black);
 
     /* Borders — harder/more present than the soft theme. */
-    --color-border-subtle: var(--gray-200);
-    --color-border: var(--gray-300);
-    --color-border-strong: var(--gray-500);
-    --color-border-focus: var(--color-accent);
+    --ui-color-border-subtle: var(--ui-gray-200);
+    --ui-color-border: var(--ui-gray-300);
+    --ui-color-border-strong: var(--ui-gray-500);
+    --ui-color-border-focus: var(--ui-color-accent);
 
     /* Type — clean grotesk for the technical feel. */
-    --font-sans:
+    --ui-font-sans:
         "Inter", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI",
         Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono:
+    --ui-font-mono:
         ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
         "Liberation Mono", monospace;
 
-    --font-size-s: 0.8rem;
-    --font-size-m: 1rem;
-    --font-size-l: 1.2rem;
-    --font-size-xl: 2rem;
+    --ui-font-size-s: 0.8rem;
+    --ui-font-size-m: 1rem;
+    --ui-font-size-l: 1.2rem;
+    --ui-font-size-xl: 2rem;
 
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
+    --ui-font-weight-normal: 400;
+    --ui-font-weight-medium: 500;
+    --ui-font-weight-semibold: 600;
+    --ui-font-weight-bold: 700;
 
-    --leading-tight: 1.15;
-    --leading-snug: 1.35;
-    --leading-normal: 1.55;
+    --ui-leading-tight: 1.15;
+    --ui-leading-snug: 1.35;
+    --ui-leading-normal: 1.55;
 
     /* Sharper tracking — tight display, slightly open uppercase. */
-    --tracking-tight: -0.01em;
-    --tracking-normal: 0em;
-    --tracking-wide: 0.04em;
+    --ui-tracking-tight: -0.01em;
+    --ui-tracking-normal: 0em;
+    --ui-tracking-wide: 0.04em;
 
-    --space-xs: 0.2rem;
-    --space-s: 0.5rem;
-    --space-n: 0.8rem;
-    --space-m: 1rem;
-    --space-l: 2rem;
-    --space-xl: 4rem;
+    --ui-space-xs: 0.2rem;
+    --ui-space-s: 0.5rem;
+    --ui-space-n: 0.8rem;
+    --ui-space-m: 1rem;
+    --ui-space-l: 2rem;
+    --ui-space-xl: 4rem;
 
     /* Squared corners — the biggest tell of the "technical" look. */
-    --border-radius-s: 0;
-    --border-radius-n: 0;
+    --ui-border-radius-s: 0;
+    --ui-border-radius-n: 0;
 
     /* Heavier borders reinforce the crisp, drawn-with-a-ruler feel. */
-    --border-width: 2px;
-    --border-width-thick: 3px;
+    --ui-border-width: 2px;
+    --ui-border-width-thick: 3px;
 
     /* Hard, flat shadows — a single crisp offset instead of soft blur. */
-    --shadow-normal: 0 0 0 1px rgba(30, 34, 42, 0.08);
-    --shadow-high:
+    --ui-shadow-normal: 0 0 0 1px rgba(30, 34, 42, 0.08);
+    --ui-shadow-high:
         2px 2px 0 0 rgba(30, 34, 42, 0.12), 0 0 0 1px rgba(30, 34, 42, 0.1);
 
     /* Snappier motion. */
-    --duration-fast: 80ms;
-    --duration-base: 120ms;
-    --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+    --ui-duration-fast: 80ms;
+    --ui-duration-base: 120ms;
+    --ui-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
 
-    --duration-spin: 0.8s;
-    --duration-spin-fast: 0.6s;
-    --duration-spin-faster: 0.4s;
+    --ui-duration-spin: 0.8s;
+    --ui-duration-spin-fast: 0.6s;
+    --ui-duration-spin-faster: 0.4s;
 
-    --focus-ring: inset 0 0 0 2px var(--color-accent);
+    --ui-focus-ring: inset 0 0 0 2px var(--ui-color-accent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -179,39 +179,39 @@
         color-scheme: dark;
 
         /* Ayu Mirage-style dark ink. */
-        --gray-50: rgb(31, 36, 48); /* #1f2430 */
-        --gray-100: rgb(38, 44, 58);
-        --gray-200: rgb(50, 57, 74);
-        --gray-300: rgb(60, 68, 88);
-        --gray-400: rgb(86, 95, 118);
-        --gray-500: rgb(112, 122, 148);
-        --gray-600: rgb(150, 159, 182);
-        --gray-900: rgb(203, 204, 198); /* ayu foreground */
-        --white: rgb(36, 41, 54); /* raised surface */
+        --ui-gray-50: rgb(31, 36, 48); /* #1f2430 */
+        --ui-gray-100: rgb(38, 44, 58);
+        --ui-gray-200: rgb(50, 57, 74);
+        --ui-gray-300: rgb(60, 68, 88);
+        --ui-gray-400: rgb(86, 95, 118);
+        --ui-gray-500: rgb(112, 122, 148);
+        --ui-gray-600: rgb(150, 159, 182);
+        --ui-gray-900: rgb(203, 204, 198); /* ayu foreground */
+        --ui-white: rgb(36, 41, 54); /* raised surface */
 
-        --color-accent: var(--brand-500);
-        --color-accent-strong: var(--brand-300);
-        --color-accent-soft: color-mix(in srgb, var(--brand-500) 20%, transparent);
-        --color-text-on-accent: var(--pure-black);
+        --ui-color-accent: var(--ui-brand-500);
+        --ui-color-accent-strong: var(--ui-brand-300);
+        --ui-color-accent-soft: color-mix(in srgb, var(--ui-brand-500) 20%, transparent);
+        --ui-color-text-on-accent: var(--ui-pure-black);
 
-        --color-danger: var(--red-300);
-        --color-danger-bg: var(--red-900);
-        --color-danger-border: var(--red-700);
+        --ui-color-danger: var(--ui-red-300);
+        --ui-color-danger-bg: var(--ui-red-900);
+        --ui-color-danger-border: var(--ui-red-700);
 
-        --color-success: var(--green-300);
-        --color-success-bg: var(--green-900);
-        --color-success-border: var(--green-700);
+        --ui-color-success: var(--ui-green-300);
+        --ui-color-success-bg: var(--ui-green-900);
+        --ui-color-success-border: var(--ui-green-700);
 
-        --color-warning: var(--yellow-300);
-        --color-warning-bg: var(--yellow-900);
-        --color-warning-border: var(--yellow-700);
+        --ui-color-warning: var(--ui-yellow-300);
+        --ui-color-warning-bg: var(--ui-yellow-900);
+        --ui-color-warning-border: var(--ui-yellow-700);
 
-        --color-info: var(--blue-300);
-        --color-info-bg: var(--blue-900);
-        --color-info-border: var(--blue-700);
+        --ui-color-info: var(--ui-blue-300);
+        --ui-color-info-bg: var(--ui-blue-900);
+        --ui-color-info-border: var(--ui-blue-700);
 
-        --shadow-normal: 0 0 0 1px rgba(0, 0, 0, 0.5);
-        --shadow-high:
+        --ui-shadow-normal: 0 0 0 1px rgba(0, 0, 0, 0.5);
+        --ui-shadow-high:
             2px 2px 0 0 rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.5);
     }
 }

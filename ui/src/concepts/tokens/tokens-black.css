@@ -16,162 +16,162 @@
     color-scheme: light dark;
 
     /* Tier 1: primitive color scales. Brand ramp is a neutral near-black. */
-    --brand-100: #e2e8f0;
-    --brand-300: #94a3b8;
-    --brand-500: #1e293b; /* slate ink — the accent fill */
-    --brand-700: #0f172a; /* near-black */
-    --brand-900: #020617;
+    --ui-brand-100: #e2e8f0;
+    --ui-brand-300: #94a3b8;
+    --ui-brand-500: #1e293b; /* slate ink — the accent fill */
+    --ui-brand-700: #0f172a; /* near-black */
+    --ui-brand-900: #020617;
 
-    --red-100: #fee2e2;
-    --red-300: #fca5a5;
-    --red-500: #ef4444;
-    --red-700: #b91c1c;
-    --red-900: #7f1d1d;
+    --ui-red-100: #fee2e2;
+    --ui-red-300: #fca5a5;
+    --ui-red-500: #ef4444;
+    --ui-red-700: #b91c1c;
+    --ui-red-900: #7f1d1d;
 
-    --green-100: #dcfce7;
-    --green-300: #86efac;
-    --green-500: #22c55e;
-    --green-700: #15803d;
-    --green-900: #14532d;
+    --ui-green-100: #dcfce7;
+    --ui-green-300: #86efac;
+    --ui-green-500: #22c55e;
+    --ui-green-700: #15803d;
+    --ui-green-900: #14532d;
 
-    --blue-100: #dbeafe;
-    --blue-300: #93c5fd;
-    --blue-500: #3b82f6;
-    --blue-700: #1d4ed8;
-    --blue-900: #1e3a8a;
+    --ui-blue-100: #dbeafe;
+    --ui-blue-300: #93c5fd;
+    --ui-blue-500: #3b82f6;
+    --ui-blue-700: #1d4ed8;
+    --ui-blue-900: #1e3a8a;
 
-    --yellow-100: #fef9c3;
-    --yellow-300: #fde047;
-    --yellow-500: #eab308;
-    --yellow-700: #a16207;
-    --yellow-900: #713f12;
+    --ui-yellow-100: #fef9c3;
+    --ui-yellow-300: #fde047;
+    --ui-yellow-500: #eab308;
+    --ui-yellow-700: #a16207;
+    --ui-yellow-900: #713f12;
 
-    --orange-100: #ffedd5;
-    --orange-300: #fdba74;
-    --orange-500: #f97316;
-    --orange-700: #c2410c;
-    --orange-900: #7c2d12;
+    --ui-orange-100: #ffedd5;
+    --ui-orange-300: #fdba74;
+    --ui-orange-500: #f97316;
+    --ui-orange-700: #c2410c;
+    --ui-orange-900: #7c2d12;
 
     /* Neutral ramp — cool slate-blue tint (matches the screenshot). */
-    --gray-50: rgb(248, 250, 252); /* #f8fafc page bg */
-    --gray-100: rgb(241, 245, 249); /* #f1f5f9 sunken */
-    --gray-200: rgb(226, 232, 240); /* #e2e8f0 border/hover */
-    --gray-300: rgb(203, 213, 225); /* #cbd5e1 */
-    --gray-400: rgb(148, 163, 184); /* #94a3b8 */
-    --gray-500: rgb(148, 163, 184); /* #94a3b8 muted/placeholder */
-    --gray-600: rgb(100, 116, 139); /* #64748b secondary */
-    --gray-900: rgb(15, 23, 42); /* #0f172a ink */
-    --white: rgb(255, 255, 255);
-    --black: rgb(0, 0, 0);
+    --ui-gray-50: rgb(248, 250, 252); /* #f8fafc page bg */
+    --ui-gray-100: rgb(241, 245, 249); /* #f1f5f9 sunken */
+    --ui-gray-200: rgb(226, 232, 240); /* #e2e8f0 border/hover */
+    --ui-gray-300: rgb(203, 213, 225); /* #cbd5e1 */
+    --ui-gray-400: rgb(148, 163, 184); /* #94a3b8 */
+    --ui-gray-500: rgb(148, 163, 184); /* #94a3b8 muted/placeholder */
+    --ui-gray-600: rgb(100, 116, 139); /* #64748b secondary */
+    --ui-gray-900: rgb(15, 23, 42); /* #0f172a ink */
+    --ui-white: rgb(255, 255, 255);
+    --ui-black: rgb(0, 0, 0);
 
-    --pure-white: rgb(255, 255, 255);
-    --pure-black: rgb(0, 0, 0);
+    --ui-pure-white: rgb(255, 255, 255);
+    --ui-pure-black: rgb(0, 0, 0);
 
     /* Tier 2: semantic tokens. */
-    --surface-base: var(--gray-50);
-    --surface-raised: var(--white);
-    --surface-sunken: var(--gray-100);
-    --surface-hover: var(--gray-200);
-    --surface-active: var(--gray-400);
-    --surface-disabled: var(--gray-100);
+    --ui-surface-base: var(--ui-gray-50);
+    --ui-surface-raised: var(--ui-white);
+    --ui-surface-sunken: var(--ui-gray-100);
+    --ui-surface-hover: var(--ui-gray-200);
+    --ui-surface-active: var(--ui-gray-400);
+    --ui-surface-disabled: var(--ui-gray-100);
 
-    --color-text-primary: var(--gray-900);
-    --color-text-secondary: var(--gray-600);
-    --color-text-muted: var(--gray-500);
-    --color-text-inverse: var(--white);
-    --color-text-link: var(--color-accent);
+    --ui-color-text-primary: var(--ui-gray-900);
+    --ui-color-text-secondary: var(--ui-gray-600);
+    --ui-color-text-muted: var(--ui-gray-500);
+    --ui-color-text-inverse: var(--ui-white);
+    --ui-color-text-link: var(--ui-color-accent);
 
-    --color-accent: var(--brand-700); /* near-black filled controls */
-    --color-accent-strong: var(--brand-900);
-    --color-accent-soft: color-mix(in srgb, var(--brand-700) 8%, transparent);
-    --color-text-on-accent: var(--pure-white);
+    --ui-color-accent: var(--ui-brand-700); /* near-black filled controls */
+    --ui-color-accent-strong: var(--ui-brand-900);
+    --ui-color-accent-soft: color-mix(in srgb, var(--ui-brand-700) 8%, transparent);
+    --ui-color-text-on-accent: var(--ui-pure-white);
 
-    --color-danger: var(--red-700);
-    --color-danger-bg: var(--red-100);
-    --color-danger-border: var(--red-300);
-    --color-danger-solid: var(--red-500);
-    --color-danger-on: var(--pure-white);
+    --ui-color-danger: var(--ui-red-700);
+    --ui-color-danger-bg: var(--ui-red-100);
+    --ui-color-danger-border: var(--ui-red-300);
+    --ui-color-danger-solid: var(--ui-red-500);
+    --ui-color-danger-on: var(--ui-pure-white);
 
-    --color-success: var(--green-700);
-    --color-success-bg: var(--green-100);
-    --color-success-border: var(--green-300);
-    --color-success-solid: var(--green-500);
-    --color-success-on: var(--pure-white);
+    --ui-color-success: var(--ui-green-700);
+    --ui-color-success-bg: var(--ui-green-100);
+    --ui-color-success-border: var(--ui-green-300);
+    --ui-color-success-solid: var(--ui-green-500);
+    --ui-color-success-on: var(--ui-pure-white);
 
-    --color-warning: var(--yellow-700);
-    --color-warning-bg: var(--yellow-100);
-    --color-warning-border: var(--yellow-300);
-    --color-warning-solid: var(--yellow-500);
-    --color-warning-on: var(--pure-black);
+    --ui-color-warning: var(--ui-yellow-700);
+    --ui-color-warning-bg: var(--ui-yellow-100);
+    --ui-color-warning-border: var(--ui-yellow-300);
+    --ui-color-warning-solid: var(--ui-yellow-500);
+    --ui-color-warning-on: var(--ui-pure-black);
 
-    --color-info: var(--blue-700);
-    --color-info-bg: var(--blue-100);
-    --color-info-border: var(--blue-300);
-    --color-info-solid: var(--blue-500);
-    --color-info-on: var(--pure-black);
+    --ui-color-info: var(--ui-blue-700);
+    --ui-color-info-bg: var(--ui-blue-100);
+    --ui-color-info-border: var(--ui-blue-300);
+    --ui-color-info-solid: var(--ui-blue-500);
+    --ui-color-info-on: var(--ui-pure-black);
 
-    --color-overlay: rgba(2, 6, 23, 0.5);
+    --ui-color-overlay: rgba(2, 6, 23, 0.5);
 
     /* Borders — soft slate outlines. */
-    --color-border-subtle: var(--gray-200);
-    --color-border: var(--gray-200);
-    --color-border-strong: var(--gray-400);
-    --color-border-focus: var(--color-accent);
+    --ui-color-border-subtle: var(--ui-gray-200);
+    --ui-color-border: var(--ui-gray-200);
+    --ui-color-border-strong: var(--ui-gray-400);
+    --ui-color-border-focus: var(--ui-color-accent);
 
-    --font-sans:
+    --ui-font-sans:
         -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
         "Helvetica Neue", Arial, sans-serif;
-    --font-mono:
+    --ui-font-mono:
         ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
         "Liberation Mono", monospace;
 
-    --font-size-s: 0.8rem;
-    --font-size-m: 1rem;
-    --font-size-l: 1.2rem;
-    --font-size-xl: 2rem;
+    --ui-font-size-s: 0.8rem;
+    --ui-font-size-m: 1rem;
+    --ui-font-size-l: 1.2rem;
+    --ui-font-size-xl: 2rem;
 
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
+    --ui-font-weight-normal: 400;
+    --ui-font-weight-medium: 500;
+    --ui-font-weight-semibold: 600;
+    --ui-font-weight-bold: 700;
 
-    --leading-tight: 1.15;
-    --leading-snug: 1.35;
-    --leading-normal: 1.55;
+    --ui-leading-tight: 1.15;
+    --ui-leading-snug: 1.35;
+    --ui-leading-normal: 1.55;
 
-    --tracking-tight: -0.02em;
-    --tracking-normal: 0em;
-    --tracking-wide: 0.02em;
+    --ui-tracking-tight: -0.02em;
+    --ui-tracking-normal: 0em;
+    --ui-tracking-wide: 0.02em;
 
-    --space-xs: 0.2rem;
-    --space-s: 0.5rem;
-    --space-n: 0.8rem;
-    --space-m: 1rem;
-    --space-l: 2rem;
-    --space-xl: 4rem;
+    --ui-space-xs: 0.2rem;
+    --ui-space-s: 0.5rem;
+    --ui-space-n: 0.8rem;
+    --ui-space-m: 1rem;
+    --ui-space-l: 2rem;
+    --ui-space-xl: 4rem;
 
     /* Generous rounding — the pill inputs / rounded buttons in the mock. */
-    --border-radius-s: 0.5rem;
-    --border-radius-n: 0.9rem;
+    --ui-border-radius-s: 0.5rem;
+    --ui-border-radius-n: 0.9rem;
 
-    --border-width: 1px;
-    --border-width-thick: 2px;
+    --ui-border-width: 1px;
+    --ui-border-width-thick: 2px;
 
     /* Soft, low shadows against the light slate page. */
-    --shadow-normal:
+    --ui-shadow-normal:
         0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
-    --shadow-high:
+    --ui-shadow-high:
         0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.06);
 
-    --duration-fast: 120ms;
-    --duration-base: 180ms;
-    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ui-duration-fast: 120ms;
+    --ui-duration-base: 180ms;
+    --ui-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-    --duration-spin: 0.8s;
-    --duration-spin-fast: 0.6s;
-    --duration-spin-faster: 0.4s;
+    --ui-duration-spin: 0.8s;
+    --ui-duration-spin-fast: 0.6s;
+    --ui-duration-spin-faster: 0.4s;
 
-    --focus-ring: inset 0 0 0 2px var(--color-accent);
+    --ui-focus-ring: inset 0 0 0 2px var(--ui-color-accent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -180,42 +180,42 @@
 
         /* True-black dark mode: the accent inverts to a near-white fill so
            it stays "the strong control" against the black page. */
-        --gray-50: rgb(9, 9, 11); /* #09090b page */
-        --gray-100: rgb(24, 24, 27); /* #18181b sunken */
-        --gray-200: rgb(39, 39, 42); /* #27272a border/hover */
-        --gray-300: rgb(39, 39, 42);
-        --gray-400: rgb(63, 63, 70);
-        --gray-500: rgb(113, 113, 122); /* muted */
-        --gray-600: rgb(161, 161, 170); /* secondary */
-        --gray-900: rgb(244, 244, 245); /* ink */
-        --white: rgb(24, 24, 27); /* raised surface */
+        --ui-gray-50: rgb(9, 9, 11); /* #09090b page */
+        --ui-gray-100: rgb(24, 24, 27); /* #18181b sunken */
+        --ui-gray-200: rgb(39, 39, 42); /* #27272a border/hover */
+        --ui-gray-300: rgb(39, 39, 42);
+        --ui-gray-400: rgb(63, 63, 70);
+        --ui-gray-500: rgb(113, 113, 122); /* muted */
+        --ui-gray-600: rgb(161, 161, 170); /* secondary */
+        --ui-gray-900: rgb(244, 244, 245); /* ink */
+        --ui-white: rgb(24, 24, 27); /* raised surface */
 
-        --color-accent: var(--gray-900); /* near-white fill */
-        --color-accent-strong: var(--white);
-        --color-accent-soft: color-mix(in srgb, var(--gray-900) 12%, transparent);
-        --color-text-on-accent: rgb(9, 9, 11);
+        --ui-color-accent: var(--ui-gray-900); /* near-white fill */
+        --ui-color-accent-strong: var(--ui-white);
+        --ui-color-accent-soft: color-mix(in srgb, var(--ui-gray-900) 12%, transparent);
+        --ui-color-text-on-accent: rgb(9, 9, 11);
 
-        --color-danger: var(--red-300);
-        --color-danger-bg: var(--red-900);
-        --color-danger-border: var(--red-700);
+        --ui-color-danger: var(--ui-red-300);
+        --ui-color-danger-bg: var(--ui-red-900);
+        --ui-color-danger-border: var(--ui-red-700);
 
-        --color-success: var(--green-300);
-        --color-success-bg: var(--green-900);
-        --color-success-border: var(--green-700);
+        --ui-color-success: var(--ui-green-300);
+        --ui-color-success-bg: var(--ui-green-900);
+        --ui-color-success-border: var(--ui-green-700);
 
-        --color-warning: var(--yellow-300);
-        --color-warning-bg: var(--yellow-900);
-        --color-warning-border: var(--yellow-700);
+        --ui-color-warning: var(--ui-yellow-300);
+        --ui-color-warning-bg: var(--ui-yellow-900);
+        --ui-color-warning-border: var(--ui-yellow-700);
 
-        --color-info: var(--blue-300);
-        --color-info-bg: var(--blue-900);
-        --color-info-border: var(--blue-700);
+        --ui-color-info: var(--ui-blue-300);
+        --ui-color-info-bg: var(--ui-blue-900);
+        --ui-color-info-border: var(--ui-blue-700);
 
-        --color-overlay: rgba(0, 0, 0, 0.7);
+        --ui-color-overlay: rgba(0, 0, 0, 0.7);
 
-        --shadow-normal:
+        --ui-shadow-normal:
             0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
-        --shadow-high:
+        --ui-shadow-high:
             0 8px 24px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 }

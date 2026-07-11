@@ -37,15 +37,15 @@ export default {
         },
       },
       animation: {
-        "modal-slide": "modal-slide var(--duration-base) var(--ease-out)",
-        "modal-fade": "modal-fade var(--duration-base) var(--ease-out)",
+        "modal-slide": "modal-slide var(--ui-duration-base) var(--ui-ease-out)",
+        "modal-fade": "modal-fade var(--ui-duration-base) var(--ui-ease-out)",
         // Spring overshoot easing gives the "pop" its bounce.
         "modal-pop": "modal-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         "backdrop-fade": "backdrop-fade 120ms ease",
-        // Spinner speeds — driven by the --duration-spin* tokens.
-        "spin-fast": "spin var(--duration-spin) linear infinite",
-        "spin-extra-fast": "spin var(--duration-spin-fast) linear infinite",
-        "spin-ultra-fast": "spin var(--duration-spin-faster) linear infinite",
+        // Spinner speeds — driven by the --ui-duration-spin* tokens.
+        "spin-fast": "spin var(--ui-duration-spin) linear infinite",
+        "spin-extra-fast": "spin var(--ui-duration-spin-fast) linear infinite",
+        "spin-ultra-fast": "spin var(--ui-duration-spin-faster) linear infinite",
         shake: "shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97)",
       },
     },

@@ -1,0 +1,74 @@
+/*
+ * Base styles: reset + document/element defaults built on the tokens.
+ * Kept OUT of tokens.css so token variables can be imported without dragging
+ * in global rules that override Tailwind utilities.
+ *
+ * Wrapped in `@layer base` so utilities always win (this is what prevents the
+ * reset's `padding:0`/`margin:0` from clobbering `p-*`/`m-*` on real elements).
+ * Requires tokens.css to be imported first. Opt-in per app.
+ */
+@layer base {
+    * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+    }
+    html,
+    body {
+        max-width: 100vw;
+        min-height: 100%;
+    }
+    html {
+        font-size: 16px;
+    }
+    body {
+        background: var(--ui-surface-base);
+        color: var(--ui-color-text-primary);
+        font-family: var(--ui-font-sans);
+        font-size: var(--ui-font-size-m);
+        line-height: var(--ui-leading-normal);
+        font-feature-settings: "cv11", "ss01", "ss03";
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0;
+        padding: 0;
+        font-weight: var(--ui-font-weight-semibold);
+    }
+    h1 {
+        font-size: var(--ui-font-size-xl);
+        font-weight: var(--ui-font-weight-bold);
+        line-height: var(--ui-leading-tight);
+        letter-spacing: var(--ui-tracking-tight);
+    }
+    h2 {
+        font-size: var(--ui-font-size-l);
+        line-height: var(--ui-leading-snug);
+        letter-spacing: var(--ui-tracking-tight);
+    }
+    p + h1,
+    p + h2,
+    p + h3,
+    p + h4 {
+        margin-top: var(--ui-space-l);
+    }
+
+    ::selection {
+        background: var(--ui-color-accent-soft);
+    }
+
+    :focus-visible {
+        outline: none;
+        box-shadow: var(--ui-focus-ring);
+        border-radius: var(--ui-border-radius-s);
+    }
+}

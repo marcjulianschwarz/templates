@@ -1,0 +1,12 @@
+/*
+ * Gallery entry stylesheet. Pulls in the tokens concept — tokens.css (the
+ * :root variable contract) and base.css (reset + element defaults) — then the
+ * Tailwind directives. Apps consuming concepts do the equivalent in their own
+ * entry; see the tokens concept description.
+ */
+@import "./concepts/tokens/tokens.css";
+@import "./concepts/tokens/base.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
