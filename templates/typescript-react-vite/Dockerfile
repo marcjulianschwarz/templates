@@ -1,6 +1,9 @@
 # --- build stage ---
 FROM node:20-alpine AS build
 
+# Enable pnpm via corepack (not bundled in the base image).
+RUN corepack enable
+
 WORKDIR /app
 
 # Install deps first for layer caching.

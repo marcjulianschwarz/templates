@@ -1,10 +1,20 @@
+import os
 from functools import cached_property
 from typing import ClassVar, Literal
 
+from dotenv import load_dotenv
 from pydantic import PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.settings.infisical import inject_infisical_secrets
+
 Environment = Literal["LOCAL", "DEV", "PROD"]
+
+# Load .env early so the INFISICAL_* credentials exist before we call Infisical,
+# then inject the remaining secrets into the environment. Order matters:
+#   .env (creds) -> inject_infisical_secrets() -> Settings()
+_ = load_dotenv(".env")
+inject_infisical_secrets(env=os.getenv("ENVIRONMENT"))
 
 
 class Settings(BaseSettings):

@@ -1,0 +1,12 @@
+procs:
+  db:
+    shell: docker compose up
+    cwd: ./python-fastapi
+
+  backend:
+    shell: make dev
+    cwd: ./python-fastapi
+
+  frontend:
+    shell: pnpm dev
+    cwd: ./typescript-react-vite

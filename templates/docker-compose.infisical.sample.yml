@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/marcjulianschwarz/<app>:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default # keep the app on its own project network (reaches `db`)
+      - secrets # reach Infisical at http://infisical-backend:8080
+
+networks:
+  secrets:
+    external: true
